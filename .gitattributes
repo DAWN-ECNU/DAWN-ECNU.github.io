@@ -1,2 +1,5 @@
 # Force LF line endings, needed for Docker to work on Windows
 *.sh text eol=lf
+
+# Preserve the verified bytes of the generated Week 9 classroom deck.
+assets/slides/第六章重点解析2.html -text
