@@ -20,6 +20,12 @@ datasets:
     type: ".geojson"
     url: "https://dawn-ecnu.github.io/data/social_fused_aoi/shanghai_city.geojson"
 
+  - name: "美国本土相连地区县级边界（2024）"
+    desc: "美国人口普查局制图边界，含 3,109 个县级单元及其五位 GEOID"
+    icon: "fas fa-map"
+    type: ".geojson"
+    url: "https://github.com/DAWN-ECNU/Example_data/raw/main/us_conus_counties_2024.geojson"
+
   - name: "上海16区边界（高德接口缓存）"
     desc: "2026-11-08查询，近似WGS84；保留详细顶点及来源说明"
     icon: "fas fa-map"

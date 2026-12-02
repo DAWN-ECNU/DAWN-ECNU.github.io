@@ -27,7 +27,7 @@ time: "星期二 10：40 - 12：15"
 # --- 教学大纲 ---
 related_publications: false
 # 课程导论与第一至三章 · 课堂解析 HTML 课件已开放；后续课件按周更新。
-# 第0—6章教程开放；第7—9章教程更新后开放。
+# 第0—7章教程开放；第8—9章教程更新后开放。
 schedule:
   - week: 0
     type: "软件安装" # 👈 新增标签
@@ -139,9 +139,10 @@ schedule:
     type: "专题章节" # 👈 新增标签
     topic: "第7章：专题3: 人口普查与地理人口特征分类"
     description: "Theme 3: Census & Clustering & Geodemographics"
-    # materials:
-    #   - name: "课程教程"
-    #     url: "/assets/html/第7章.html"
+    materials:
+      - name: "课程学习"
+        kind: "tutorial"
+        url: "/assets/html/第7章.html"
     # - name: "课件 (第十二节课ppt) "
     #   url: "/assets/ppt/第十二周_msc.pptx"
     # - name: "讲座 (第十三节课ppt) "
