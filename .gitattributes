@@ -4,5 +4,8 @@
 # Preserve the verified bytes of the generated Week 9 classroom deck.
 assets/slides/第六章重点解析2.html -text
 
+# Preserve the verified bytes of the generated Week 10 classroom deck.
+assets/slides/第七章重点解析1与2.html -text
+
 # Preserve the verified bytes of the generated Chapter 7 tutorial.
 assets/html/第7章.html -text
