@@ -27,7 +27,7 @@ time: "星期二 10：40 - 12：15"
 # --- 教学大纲 ---
 related_publications: false
 # 课程导论与第一至三章 · 课堂解析 HTML 课件已开放；后续课件按周更新。
-# 第0—7章教程开放；第8—9章教程更新后开放。
+# 第0—8章教程开放；第9章教程更新后开放。
 schedule:
   - week: 0
     type: "软件安装" # 👈 新增标签
@@ -155,9 +155,10 @@ schedule:
     type: "专题章节" # 👈 新增标签
     topic: "第8章：专题4: 综合指数构建"
     description: "Theme 4: Composite Index"
-    # materials:
-    #   - name: "课程教程"
-    #     url: "/assets/html/第8章.html"
+    materials:
+      - name: "课程学习"
+        kind: "tutorial"
+        url: "/assets/html/第8章.html"
     # - name: "课件 (第十四节课ppt) "
     #   url: "/assets/ppt/第十四周_msc.pptx"
     # - name: "课件 (第十五节课ppt) "
