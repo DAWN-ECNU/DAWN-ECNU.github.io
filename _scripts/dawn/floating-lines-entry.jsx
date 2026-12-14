@@ -64,7 +64,7 @@ function savedPaletteSelection() {
 }
 
 const titleColorKeys = ['--dawn-title-a', '--dawn-title-b', '--dawn-title-c', '--dawn-title-d'];
-const titleSections = new Set(['about', 'publications', 'projects', 'data', 'teaching']);
+const titleSections = new Set(['about', 'publications', 'projects', 'data', 'teaching', 'outreach']);
 function colorChannels(hex) {
   return [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16));
 }
@@ -222,7 +222,7 @@ function paletteOption(choice, selected) {
 const enabledWaves = ['middle', 'bottom', 'top'];
 const middleWavePosition = { x: 5, y: -0.45, rotate: 0.2 };
 const coursePaths = new Set(['/teachings/urban-analytics-ba-26/', '/teachings/urban-analytics-msc-26/']);
-const sectionPaths = new Map([['/', 'home'], ['/about/', 'about'], ['/publications/', 'publications'], ['/projects/', 'projects'], ['/data/', 'data'], ['/teaching/', 'teaching'], ...[...coursePaths].map(path => [path, 'teaching'])]);
+const sectionPaths = new Map([['/', 'home'], ['/about/', 'about'], ['/publications/', 'publications'], ['/projects/', 'projects'], ['/data/', 'data'], ['/teaching/', 'teaching'], ['/outreach/', 'outreach'], ...[...coursePaths].map(path => [path, 'teaching'])]);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const forcedColors = window.matchMedia('(forced-colors: active)');
 
@@ -573,9 +573,54 @@ function initSectionTitleMotion(section, root) {
   });
 }
 
+function initFilms(root) {
+  root.querySelectorAll('.dawn-film').forEach(card => {
+    const video = card.querySelector('video');
+    const play = card.querySelector('.dawn-film__play');
+    if (!video || !play || !video.canPlayType('video/mp4')) return;
+
+    const chapters = [...card.querySelectorAll('.dawn-film__chapters a')].map(link => ({
+      link, start: Number(link.hash.slice(3))
+    }));
+    // Native controls and media-fragment links remain available without this script.
+    play.hidden = false;
+    video.controls = false;
+    function startAt(seconds) {
+      play.hidden = true;
+      video.controls = true;
+      video.currentTime = seconds;
+      video.play().catch(() => { /* Native controls allow another try. */ });
+    }
+    play.addEventListener('click', event => {
+      startAt(0);
+      if (event.detail === 0) video.focus({ preventScroll: true });
+    });
+    for (const { link, start } of chapters) {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || video.error) return;
+        event.preventDefault();
+        startAt(start);
+        const bounds = video.getBoundingClientRect();
+        if (bounds.top < 80 || bounds.bottom > window.innerHeight) {
+          video.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        }
+      });
+    }
+    let current;
+    video.addEventListener('timeupdate', () => {
+      const next = chapters.findLast(chapter => video.currentTime >= chapter.start)?.link;
+      if (current === next) return;
+      current?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'true');
+      current = next;
+    });
+  });
+}
+
 function initPage(section, root, routed) {
   if (!root) return;
   if (section === 'about') initAbout(root);
+  if (section === 'outreach') initFilms(root);
   if (section === 'publications') initPublications(root, routed);
   if (routed && section === 'projects') initProjectMedia(root);
   // Both original scripts are IIFEs. Fresh script elements bind to fresh nodes.
@@ -702,6 +747,7 @@ if (mount) {
       if (!mount.isConnected) throw new Error('Persistent canvas is missing');
       if (targetSection === 'projects') await prepareProjectImages(newContent, destination.href);
 
+      oldContent.querySelectorAll('.dawn-film video').forEach(video => video.pause());
       await crossfadeContent(oldContent, newContent, () => {
         if (pushHistory) history.pushState({ dawnRoute: true }, '', destination.href);
         activePath = normalizedPath(destination.pathname);
