@@ -591,6 +591,12 @@ function initFilms(root) {
       video.currentTime = seconds;
       video.play().catch(() => { /* Native controls allow another try. */ });
     }
+    video.addEventListener('play', () => {
+      if (video.paused) return;
+      root.querySelectorAll('.dawn-film video').forEach(other => {
+        if (other !== video && !other.paused) other.pause();
+      });
+    });
     play.addEventListener('click', event => {
       startAt(0);
       if (event.detail === 0) video.focus({ preventScroll: true });
