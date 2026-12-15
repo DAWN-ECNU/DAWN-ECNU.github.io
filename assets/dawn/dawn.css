@@ -461,6 +461,11 @@ html[data-theme="dark"] :is(.dawn-section-page, .dawn-section-content)[data-dawn
     0 2px 12px #111c374d,
     0 0 0 2px #ffffffc9;
 }
+/* Keep the play icon below the coffee poster's caption. */
+#kmeans .dawn-film__play svg {
+  top: 84%;
+  width: min(13%, 68px);
+}
 .dawn-film__play:hover svg,
 .dawn-film__play:focus-visible svg {
   background: #101c32;
