@@ -182,4 +182,30 @@ schedule:
   #   type: "专题章节"
   #   topic: "第5章：xxxx"
   #   ...
+
+lectures:
+  - date: "2026-12-16"
+    title: "算法定“段位”：机器学习的社科应用"
+    url: "/assets/slides/20261216讲座.html"
 ---
+
+<section id="lectures" class="d-lg-flex align-items-baseline px-2 px-sm-3 py-2 mb-4 rounded-lg" aria-labelledby="lectures-heading"
+  style="background-color: color-mix(in srgb, var(--global-bg-color) 86%, transparent);">
+  <h2 id="lectures-heading" class="h6 text-nowrap mr-lg-4 mb-2 mb-lg-0">讲座系列</h2>
+  <ul class="list-unstyled flex-grow-1 mb-0">
+    {% for lecture in page.lectures %}
+    <li class="d-md-flex align-items-baseline py-1">
+      <time class="small text-nowrap mr-3" datetime="{{ lecture.date }}">{{ lecture.date | replace: '-', '.' }}</time>
+      <div class="mr-md-auto">{{ lecture.title | escape }}</div>
+      <div class="schedule-materials small text-nowrap ml-md-3 mt-2 mt-md-0">
+        <a class="schedule-material-link mr-3" href="{{ lecture.url | relative_url | escape }}" target="_blank" rel="noopener" aria-label="在线查看：{{ lecture.title | escape }}">
+          <i class="fas fa-external-link-alt schedule-material-action" aria-hidden="true"></i>在线查看
+        </a>
+        <a class="schedule-material-link" href="{{ lecture.url | relative_url | escape }}" download="{{ lecture.url | split: '/' | last | escape }}" aria-label="离线下载：{{ lecture.title | escape }}">
+          <i class="fas fa-download schedule-material-action" aria-hidden="true"></i>离线下载
+        </a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
