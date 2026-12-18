@@ -18,3 +18,6 @@ assets/html/第7章.html -text
 
 # Preserve the verified bytes of the generated Chapter 8 tutorial.
 assets/html/第8章.html -text
+
+# Preserve the verified bytes of the generated Chapter 9 tutorial.
+assets/html/第9章.html -text
