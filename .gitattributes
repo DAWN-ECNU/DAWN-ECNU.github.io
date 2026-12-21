@@ -10,6 +10,9 @@ assets/slides/第七章重点解析1与2.html -text
 # Preserve the verified bytes of the generated Week 11 classroom deck.
 assets/slides/第八章重点解析1与2.html -text
 
+# Preserve the verified bytes of the generated Week 12 classroom deck.
+assets/slides/第九章重点解析1.html -text
+
 # Preserve the standalone lecture HTML for online viewing and offline use.
 assets/slides/20261216讲座.html -text
 

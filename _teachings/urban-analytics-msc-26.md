@@ -175,6 +175,9 @@ schedule:
       - name: "课程学习"
         kind: "tutorial"
         url: "/assets/html/第9章.html"
+      - name: "第九章 · 重点解析 1"
+        kind: "slides"
+        url: "/assets/slides/第九章重点解析1.html"
     # - name: "课件 (第十四节课ppt) "
     #   url: "/assets/ppt/第十四周_msc.pptx"
 
