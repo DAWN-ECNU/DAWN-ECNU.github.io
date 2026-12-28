@@ -187,3 +187,5 @@ schedule:
   #   topic: "第5章：xxxx"
   #   ...
 ---
+
+{% include course_lectures.liquid %}
